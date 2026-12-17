@@ -1,4 +1,2 @@
-- Improved resource pack configuration
-- Ritual tablets now glow
-- Now supports Ars Nouveau Refresh
-- Added the option to disable specific textures
+- Add support for Archwood Good (blinding and dawning archwood, barrels, crafting table)
+- Fixed disabling all archwood in the config not working
