@@ -168,7 +168,7 @@ public final class DynAssetPlanner {
         addTexture(location, "default", hasMcmeta);
     }
 
-    private static void addArchwood(ResourceLocation typeColor, String typeName, boolean hasBark) {
+    private static void addArchwood(ResourceLocation typeColor, String typeName, boolean hasBark, boolean hasLoafers) {
         if(!Config.enableArchwood) return;
 
         if(Config.enableLogs) {
