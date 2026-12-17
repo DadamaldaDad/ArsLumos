@@ -57,6 +57,18 @@ public class Config {
             .comment("For Ars Nouveau Flavors & Delights")
             .define("enable_bark", true);
 
+    private static final ModConfigSpec.BooleanValue ENABLE_PLANKS = BUILDER
+            .comment("For Archwood Good")
+            .define("enable_planks", false);
+
+    private static final ModConfigSpec.BooleanValue ENABLE_BARRELS = BUILDER
+            .comment("For Archwood Good")
+            .define("enable_barrels", false);
+
+    private static final ModConfigSpec.BooleanValue ENABLE_CRAFTING_TABLE = BUILDER
+            .comment("For Archwood Good")
+            .define("enable_crafting_table", false);
+
     private static final ModConfigSpec.BooleanValue ENABLE_CASCADING = BUILDER
             .define("enable_cascading", true);
 
@@ -72,6 +84,14 @@ public class Config {
     private static final ModConfigSpec.BooleanValue ENABLE_FLASHING = BUILDER
             .comment("For Ars Elemental")
             .define("enable_flashing", true);
+
+    private static final ModConfigSpec.BooleanValue ENABLE_DAWNING = BUILDER
+            .comment("For Archwood Good")
+            .define("enable_dawning", true);
+
+    private static final ModConfigSpec.BooleanValue ENABLE_BLINDING = BUILDER
+            .comment("For Archwood Good")
+            .define("enable_blinding", true);
 
     private static final ModConfigSpec.BooleanValue ENABLE_WARP_PORTALS = BUILDER
             .pop()
@@ -99,11 +119,16 @@ public class Config {
     public static boolean enableWealdWaddlers;
     public static boolean enableRitualTablets;
     public static boolean enableBark;
+    public static boolean enablePlanks;
+    public static boolean enableBarrels;
+    public static boolean enableCraftingTable;
     public static boolean enableCascading;
     public static boolean enableFlourishing;
     public static boolean enableVexing;
     public static boolean enableBlazing;
     public static boolean enableFlashing;
+    public static boolean enableDawning;
+    public static boolean enableBlinding;
 
     public static boolean enableWarpPortals;
 
@@ -126,12 +151,17 @@ public class Config {
         enableWealdWaddlers = ENABLE_WEALD_WADDLERS.get();
         enableRitualTablets = ENABLE_RITUAL_TABLETS.get();
         enableBark = ENABLE_BARK.get();
+        enablePlanks = ENABLE_PLANKS.get();
+        enableBarrels = ENABLE_BARRELS.get();
+        enableCraftingTable = ENABLE_CRAFTING_TABLE.get();
 
         enableCascading = ENABLE_CASCADING.get();
         enableFlourishing = ENABLE_FLOURISHING.get();
         enableVexing = ENABLE_VEXING.get();
         enableBlazing = ENABLE_BLAZING.get();
         enableFlashing = ENABLE_FLASHING.get();
+        enableDawning = ENABLE_DAWNING.get();
+        enableBlinding = ENABLE_BLINDING.get();
 
         enableWarpPortals = ENABLE_WARP_PORTALS.get();
 

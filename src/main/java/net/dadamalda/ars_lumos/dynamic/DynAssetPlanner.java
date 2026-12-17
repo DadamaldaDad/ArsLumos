@@ -97,6 +97,15 @@ public final class DynAssetPlanner {
                     addTexture(ResourceLocation.parse("ars_elemental:textures/block/yellow_archwood_log_top_e"),
                             resourcePack, !resourcePack.equals("loafers"));
                 }
+                if(Config.enableDawning) addArchwood(ResourceLocation.parse("archwood_good:orange"), "dawn", true, false);
+                if(Config.enableBlinding) addArchwood(ResourceLocation.parse("archwood_good:white"), "bleak", true, false);
+
+                if(Config.enableArchwood && Config.enableCraftingTable) {
+                    addTexture(ResourceLocation.parse("ars_nouveau:textures/block/archwood_crafting_table_east_e"));
+                    addTexture(ResourceLocation.parse("ars_nouveau:textures/block/archwood_crafting_table_west_e"));
+                    addTexture(ResourceLocation.parse("ars_nouveau:textures/block/archwood_crafting_table_north_e"));
+                    addTexture(ResourceLocation.parse("ars_nouveau:textures/block/archwood_crafting_table_south_e"));
+                }
 
                 if(Config.enableWarpPortals) addTexture(ResourceLocation.parse("ars_nouveau:textures/block/warp_portal_e"), true);
                 if(Config.enableSourceJars) addTexture(
@@ -165,7 +174,7 @@ public final class DynAssetPlanner {
         if(Config.enableLogs) {
             for (String permutation : List.of("", "_1", "_2", "_3")) {
                 addTexture(typeColor.withPath("textures/block/" + typeColor.getPath() + "_archwood_log"+permutation+"_e"),
-                        resourcePack, !resourcePack.equals("loafers"));
+                        hasLoafers ? resourcePack : "default", hasLoafers ? !resourcePack.equals("loafers") : true);
             }
         }
 
@@ -173,6 +182,18 @@ public final class DynAssetPlanner {
             addTexture(ResourceLocation.fromNamespaceAndPath(
                     "arsdelight", "textures/item/ingredient/"+typeName+"_bark_e"));
         }
+
+        if(Config.enablePlanks) {
+            addTexture(typeColor.withPath("textures/block/" + typeColor.getPath() + "_archwood_planks_e"));
+        }
+
+        if(Config.enableBarrels) {
+            addTexture(typeColor.withPath("textures/block/" + typeColor.getPath() + "_archwood_barrel_side_e"));
+        }
+    }
+
+    private static void addArchwood(ResourceLocation typeColor, String typeName, boolean hasBark) {
+        addArchwood(typeColor, typeName, hasBark, true);
     }
 
     private static void addArchwood(ResourceLocation typeColor, String typeName) {
