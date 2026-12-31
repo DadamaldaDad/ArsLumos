@@ -4,7 +4,6 @@ import com.hollingsworth.arsnouveau.common.block.BasicSpellTurret;
 import com.hollingsworth.arsnouveau.common.block.tile.BasicSpellTurretTile;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.mojang.logging.LogUtils;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.Direction;
@@ -21,20 +20,16 @@ public class TurretGlowLayer extends AutoGlowingGeoLayer<BasicSpellTurretTile> {
 
     @Override
     public void render(PoseStack poseStack, BasicSpellTurretTile animatable, BakedGeoModel bakedModel, @Nullable RenderType renderType, MultiBufferSource bufferSource, @Nullable VertexConsumer buffer, float partialTick, int packedLight, int packedOverlay) {
-        LogUtils.getLogger().info("rendering");
         BasicSpellTurretTile blockEntity = renderer.getAnimatable();
         if(blockEntity == null) {
-            LogUtils.getLogger().info("no block entity");
             super.render(poseStack, animatable, bakedModel, renderType, bufferSource, buffer, partialTick, packedLight, packedOverlay);
             return;
         }
         if(!blockEntity.getBlockState().hasProperty(BasicSpellTurret.FACING)) {
-            LogUtils.getLogger().info("no facing");
             super.render(poseStack, animatable, bakedModel, renderType, bufferSource, buffer, partialTick, packedLight, packedOverlay);
             return;
         }
         Direction facing = blockEntity.getBlockState().getValue(BasicSpellTurret.FACING);
-        LogUtils.getLogger().info(facing.toString());
         poseStack.pushPose();
         float rotation = switch (facing) {
             case SOUTH -> 180f;
