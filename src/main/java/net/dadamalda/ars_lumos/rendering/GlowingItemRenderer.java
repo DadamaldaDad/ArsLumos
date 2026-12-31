@@ -4,8 +4,8 @@ import com.hollingsworth.arsnouveau.client.renderer.item.GenericItemBlockRendere
 import software.bernie.geckolib.model.GeoModel;
 import software.bernie.geckolib.renderer.layer.AutoGlowingGeoLayer;
 
-public class TurretItemRenderer extends GenericItemBlockRenderer {
-    public TurretItemRenderer(GeoModel model) {
+public class GlowingItemRenderer extends GenericItemBlockRenderer {
+    public GlowingItemRenderer(GeoModel model) {
         super(model);
         addRenderLayer(new AutoGlowingGeoLayer<>(this));
     }

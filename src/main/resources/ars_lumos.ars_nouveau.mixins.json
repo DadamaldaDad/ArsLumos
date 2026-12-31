@@ -10,7 +10,8 @@
     "BasicTurretRendererMixin",
     "RotatingTurretRendererMixin",
     "TimerTurretRendererMixin",
-    "ReducerTurretRendererMixin"
+    "ReducerTurretRendererMixin",
+    "ArcaneCoreRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1

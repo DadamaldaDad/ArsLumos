@@ -6,7 +6,7 @@ import com.hollingsworth.arsnouveau.client.renderer.tile.BasicTurretRenderer;
 import com.hollingsworth.arsnouveau.common.block.tile.BasicSpellTurretTile;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import net.dadamalda.ars_lumos.rendering.TurretGlowLayer;
-import net.dadamalda.ars_lumos.rendering.TurretItemRenderer;
+import net.dadamalda.ars_lumos.rendering.GlowingItemRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -33,6 +33,6 @@ public class BasicTurretRendererMixin extends ArsGeoBlockRenderer<BasicSpellTurr
             at = @At("RETURN")
     )
     private static GenericItemBlockRenderer addGlowLayerISTER(GenericItemBlockRenderer original) {
-        return new TurretItemRenderer(original.getGeoModel());
+        return new GlowingItemRenderer(original.getGeoModel());
     }
 }

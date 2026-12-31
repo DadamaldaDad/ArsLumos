@@ -116,6 +116,14 @@ public final class DynAssetPlanner {
                 addTexture(ResourceLocation.parse("ars_nouveau:textures/block/spell_turret_timer_glowmask"),
                         (Config.enableSourceGems && Config.enableSpellTurrets) ? resourcePack : "disabled");
 
+                addTexture(ResourceLocation.parse("ars_nouveau:textures/block/arcane_core_glowmask"),
+                        (Config.enableSourceGems && Config.enableArcaneCore) ? resourcePack : "disabled");
+
+                if(Config.enableSourceGems && Config.enablePedestals && Objects.equals(resourcePack, "loafers")) {
+                    addTexture(ResourceLocation.parse("ars_nouveau:textures/block/arcane_pedestal_e"), "loafers");
+                    addTexture(ResourceLocation.parse("ars_nouveau:textures/block/arcane_platform_e"), "loafers");
+                }
+
                 if(Config.enableWarpPortals) addTexture(ResourceLocation.parse("ars_nouveau:textures/block/warp_portal_e"), true);
                 if(Config.enableSourceJars) addTexture(
                         ResourceLocation.parse("ars_nouveau:textures/block/mana_still_e"), resourcePack, true);
