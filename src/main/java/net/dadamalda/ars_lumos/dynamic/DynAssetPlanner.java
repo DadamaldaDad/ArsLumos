@@ -108,7 +108,7 @@ public final class DynAssetPlanner {
                 }
 
                 if(Config.enableSourceGems && Config.enableSourceGemItem)
-                    addTexture(ResourceLocation.parse("ars_nouveau:textures/item/source_gem_e"), resourcePack);
+                    addFullyEmissive(ResourceLocation.parse("ars_nouveau:textures/item/source_gem"));
                 addTexture(ResourceLocation.parse("ars_nouveau:textures/block/basic_spell_turret_glowmask"),
                         (Config.enableSourceGems && Config.enableSpellTurrets) ? resourcePack : "disabled");
                 addTexture(ResourceLocation.parse("ars_nouveau:textures/block/spell_turret_glowmask"),
@@ -175,6 +175,21 @@ public final class DynAssetPlanner {
 
     private static void addTexture(ResourceLocation location, boolean hasMcmeta) {
         addTexture(location, "default", hasMcmeta);
+    }
+
+    private static void addFullyEmissive(ResourceLocation location, boolean hasMcmeta) {
+        if(Config.disabledTextures.contains(location)) return;
+
+        addAsset(ResourceLocation.fromNamespaceAndPath(location.getNamespace(), location.getPath()+"_e.png"),
+                ResourceLocation.fromNamespaceAndPath(location.getNamespace(), location.getPath()+".png"));
+        if(hasMcmeta) {
+            addAsset(ResourceLocation.fromNamespaceAndPath(location.getNamespace(), location.getPath()+"_e.png.mcmeta"),
+                    ResourceLocation.fromNamespaceAndPath(location.getNamespace(), location.getPath()+".png.mcmeta"));
+        }
+    }
+
+    private static void addFullyEmissive(ResourceLocation location) {
+        addFullyEmissive(location, false);
     }
 
     private static void addArchwood(ResourceLocation typeColor, String typeName, boolean hasBark, boolean hasLoafers) {

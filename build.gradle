@@ -145,6 +145,8 @@ dependencies {
     implementation "software.bernie.geckolib:geckolib-neoforge-1.21.1:4.7.5.1"
     implementation "maven.modrinth:dynamic_asset_generator:${dag_version}-neoforge,${minecraft_version}"
     runtimeOnly "maven.modrinth:curios:9.6.1+${minecraft_version}"
+
+    runtimeOnly "maven.modrinth:continuity-neoforged:3.0.15+${minecraft_version}"
 }
 
 // This block of code expands all declared replace properties in the specified resource targets.
