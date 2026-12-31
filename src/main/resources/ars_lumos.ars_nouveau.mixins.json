@@ -1,12 +1,16 @@
 {
   "required": true,
   "minVersion": "0.8",
-  "package": "net.dadamalda.ars_lumos.mixin",
+  "package": "net.dadamalda.ars_lumos.mixin.ars_nouveau",
   "compatibilityLevel": "JAVA_8",
   "refmap": "ars_lumos.refmap.json",
   "mixins": [
   ],
   "client": [
+    "BasicTurretRendererMixin",
+    "RotatingTurretRendererMixin",
+    "TimerTurretRendererMixin",
+    "ReducerTurretRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1
